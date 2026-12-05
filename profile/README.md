@@ -4,6 +4,6 @@ Pennafex is a humanitarian technology initiative. We design for privacy and safe
 
 ## Projects
 
-- **NarcSlayer** is a free service we’re building for people experiencing abuse. Today, its captioned videos and transcripts show how manipulation can sound in everyday conversations and offer possible ways to respond. We’re also designing a private diary where people could keep an account in their own words alongside messages they choose to save. [Visit NarcSlayer](https://narcslayer.app/).
+- **NarcSlayer** is a free service we’re building for people experiencing abuse. Today, its captioned videos and transcripts show how manipulation can sound in everyday conversations and offer possible ways to respond. We’re testing a private diary with fictional entries in staging. [Visit NarcSlayer](https://narcslayer.app/).
 
 [Explore Pennafex projects](https://pennafex.org/projects/).
