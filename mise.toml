@@ -1,0 +1,27 @@
+min_version = "2026.11.1"
+
+[tools]
+python = "3.14.5"
+
+[settings]
+lockfile_platforms = ["linux-arm64", "linux-x64", "macos-arm64", "macos-x64"]
+
+[tasks.check]
+description = "Verify the committed agent harness"
+depends = ["harness:check"]
+
+[tasks."harness:update"]
+description = "Update the vendored project harness from a verified release archive"
+usage = '''
+arg "<archive>" help="Project release archive"
+arg "<sha256>" help="Expected SHA-256 digest of the archive"
+'''
+run = 'python3 -B .harness/harness.py update "$usage_archive" "$usage_sha256"'
+
+[tasks."harness:render"]
+description = "Regenerate agent instructions from the locked harness and repository rules"
+run = "python3 -B .harness/harness.py render"
+
+[tasks."harness:check"]
+description = "Check that the committed harness files match their sources"
+run = "python3 -B .harness/harness.py check"
