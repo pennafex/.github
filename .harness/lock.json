@@ -1,0 +1,26 @@
+{
+  "agents_sha256": "11ea833777563dce654ee3ad5f76a6a60bb1996cddd1e17df01f95c27fb7fe85",
+  "archive_sha256": "a01e33683ae62fe705cb32912557c0bba03aaea50d723d6faf6ae8ed72425038",
+  "files": {
+    ".harness/harness.py": {
+      "executable": false,
+      "sha256": "f9f9235bc176085b22efd5c687bc806326ba88a9e3c1f12a7161224d8abe467d"
+    },
+    ".harness/organization.md": {
+      "executable": false,
+      "sha256": "a1c92b4a50139479a94f24c557130b9b02b1020739f37bb76456a60608776bac"
+    },
+    ".harness/project.md": {
+      "executable": false,
+      "sha256": "f10dbf30c187c8e1b836497472848dda6ae8cb7e92d3c33d30c7b308dae748de"
+    }
+  },
+  "format": 1,
+  "organization": {
+    "sha256": "3fbbaaa509f2cc2d582c540536b136476f94313d9f9dc5a74825d0acff4f1582",
+    "version": "1.0.0"
+  },
+  "project": "pennafex-harness",
+  "tools": [],
+  "version": "1.0.0"
+}
