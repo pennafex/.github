@@ -15,10 +15,17 @@ import sys
 import tomllib
 from pathlib import Path
 
-MAX_AGENT_BYTES = 32 * 1024
+# Codex reads at most 32 KiB of combined AGENTS.md by default, personal ~/.codex/AGENTS.md included.
+# Repository instructions leave 8 KiB of that for personal instructions.
+MAX_AGENT_BYTES = 24 * 1024
+# Claude Code recommends under 200 lines per instruction file and warns above it.
+MAX_AGENT_LINES = 200
 MAX_SKILL_BYTES = 32 * 1024
+# The Agent Skills specification recommends a SKILL.md body under 5,000 tokens: about 20,000 bytes of English.
+MAX_SKILL_BODY_BYTES = 20_000
 MAX_SKILL_LINES = 499
 MAX_SKILL_DESCRIPTION = 1024
+MAX_SKILL_COMPATIBILITY = 500
 INSTRUCTIONS = ("AGENTS.md", "AGENTS.override.md")
 SHADOWING = ("claude.md", "claude.local.md")
 EXCLUDED = {".git", ".vs", "__pycache__", "artifacts", "bin", "node_modules", "obj", "testresults"}
@@ -106,6 +113,16 @@ def frontmatter(text):
             value = value[1:-1]
         data[key] = value
     return None
+
+
+def skill_body(text):
+    """Return the Markdown after the front matter, which agents load when they use the skill."""
+    lines = text.splitlines(keepends=True)
+    if lines and lines[0].strip() == "---":
+        for index, line in enumerate(lines[1:], 1):
+            if line.strip() == "---":
+                return "".join(lines[index + 1 :])
+    return text
 
 
 def slug(heading):
@@ -232,7 +249,16 @@ def check_instructions(root, files, errors):
                 continue
             size = path.stat().st_size
             if size > MAX_AGENT_BYTES:
-                errors.append(f"{name}: {size} bytes exceeds the {MAX_AGENT_BYTES}-byte agent instruction budget.")
+                errors.append(
+                    f"{name}: {size} bytes exceeds the {MAX_AGENT_BYTES}-byte instruction budget, which leaves "
+                    "room for personal instructions in Codex's 32 KiB default. Move detail into linked documents."
+                )
+            lines = len(text.splitlines())
+            if lines > MAX_AGENT_LINES:
+                errors.append(
+                    f"{name}: {lines} lines exceeds the {MAX_AGENT_LINES}-line instruction budget that Claude Code "
+                    "recommends. Move detail into linked documents."
+                )
             folder = chains.setdefault(Path(name).parent.as_posix(), {})
             if canonical in folder:
                 errors.append(f"{name}: duplicate instruction filename with different capitalization.")
@@ -248,6 +274,12 @@ def check_instructions(root, files, errors):
                 errors.append(f"{name}: {lines} lines exceeds the skill budget of {MAX_SKILL_LINES}.")
             if path.stat().st_size > MAX_SKILL_BYTES:
                 errors.append(f"{name}: exceeds the {MAX_SKILL_BYTES}-byte skill budget.")
+            body = len(skill_body(text).encode())
+            if body > MAX_SKILL_BODY_BYTES:
+                errors.append(
+                    f"{name}: its body is {body} bytes, over the {MAX_SKILL_BODY_BYTES}-byte budget of about "
+                    "5,000 tokens. Move reference material into files the skill links to."
+                )
         elif base in SHADOWING:
             errors.append(
                 f"{name}: remove it. Claude Code reads CLAUDE.md instead of AGENTS.md when both apply; "
@@ -294,6 +326,9 @@ def check_skills(root, errors):
             description = meta.get("description", "")
             if not description or len(description) > MAX_SKILL_DESCRIPTION:
                 errors.append(f"{label}: give a description of 1 to {MAX_SKILL_DESCRIPTION} characters.")
+            compatibility = meta.get("compatibility")
+            if compatibility is not None and not 1 <= len(compatibility) <= MAX_SKILL_COMPATIBILITY:
+                errors.append(f"{label}: keep compatibility between 1 and {MAX_SKILL_COMPATIBILITY} characters.")
         link = links / name
         expected = f"../../.agents/skills/{name}"
         if not link.is_symlink() or os.readlink(link) != expected:

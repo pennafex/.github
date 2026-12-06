@@ -35,6 +35,7 @@ Codex and Claude Code are the supported agents. Both read this file. Keep their 
 - Put skills in `.agents/skills/<name>/SKILL.md` and link each one as `.claude/skills/<name>` to `../../.agents/skills/<name>`.
 - Define each subagent role with the same name and instructions in `.codex/agents/<name>.toml` and `.claude/agents/<name>.md`, each with an explicit model and effort. Restrict read-only Claude Code roles with a `tools` allowlist.
 - Declare project MCP servers in both `.codex/config.toml` and `.mcp.json`. Keep attribution disabled in `.claude/settings.json`. Don't add a `CLAUDE.md`, which hides `AGENTS.md` from Claude Code.
+- Keep each `AGENTS.md` under 200 lines and each root-to-directory instruction chain within 24 KiB, which leaves room for personal instructions in Codex's 32 KiB default. Keep each `SKILL.md` under 500 lines, with a body under about 5,000 tokens (20,000 bytes). Move detail into linked documents that agents read when needed.
 
 Use the least expensive model that does the work reliably, and escalate when the work proves harder than expected. Choose the model and effort yourself where the interface permits. Otherwise, name the exact model and effort for the user with a brief reason, and wait for confirmation before starting work that depends on the change. Reassess after a material change in scope, complexity or task type.
 

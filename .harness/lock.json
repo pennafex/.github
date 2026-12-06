@@ -1,10 +1,10 @@
 {
-  "agents_sha256": "67dcecb1b431e6b1945bdbd60a6730cea00b9e0d01dbd314d8a098e851a6166d",
-  "archive_sha256": "21ae5774dfba705cf8e79e084b016d2f00e37ebc1c29f0ca8648fb1b1e0cf92f",
+  "agents_sha256": "1fea53b7c228076a867c935be5a4e079604a2ca281793c62ae872d9031360dad",
+  "archive_sha256": "2de86f0c59611b3691e3a3e8e93bef471da29d251976f90b0373fe0e6d616e25",
   "files": {
     ".agents/skills/agent-instructions/SKILL.md": {
       "executable": false,
-      "sha256": "632b0093a0208fe369749532f143b612e878f982ed6e68e50c77f001588552fa"
+      "sha256": "11f5d565c518a2cbfd7dfbf8f58fe246635a486c42976df066da1e7254bfb911"
     },
     ".agents/skills/pull-request/SKILL.md": {
       "executable": false,
@@ -32,7 +32,7 @@
     },
     ".harness/organization.md": {
       "executable": false,
-      "sha256": "e7957d889a76d59b0a84afa8c99f96f839f370a714a4cd42e2d1401787f1705e"
+      "sha256": "975aede3d0553bcc06eea5ab0389ea4654dac3d44f89b6b41b442f06d9884c33"
     },
     ".harness/project.md": {
       "executable": false,
@@ -60,18 +60,18 @@
     },
     "tools/agent_checks.py": {
       "executable": true,
-      "sha256": "113ee8c0a702231d7575144a6730c6da11f79bfe0e1af1224bf8ccaf069887df"
+      "sha256": "a3ee040fb3f22e660cfabea4d59d46e08a88dc2a36dd380d8aabf62f19b83d89"
     }
   },
   "format": 1,
   "organization": {
-    "sha256": "551a6b5db89a47cfe8f83151d1da29d9aa659b1084d1f594472404d2b646bae0",
-    "version": "1.3.0"
+    "sha256": "4254c5e1b83d55391ccac807f8b61a3119c722bd0f43ae40bd38140e340061ab",
+    "version": "1.4.0"
   },
   "project": "pennafex-harness",
   "tools": [
     "agents",
     "style"
   ],
-  "version": "1.3.0"
+  "version": "1.4.0"
 }
