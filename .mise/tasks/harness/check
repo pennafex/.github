@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Verify the pinned harness, managed files and generated AGENTS.md offline"
+#MISE dir="{{config_root}}"
+set -euo pipefail
+exec python3 -B .harness/harness.py check

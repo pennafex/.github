@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Regenerate AGENTS.md after editing .harness/repository.md"
+#MISE dir="{{config_root}}"
+set -euo pipefail
+exec python3 -B .harness/harness.py render

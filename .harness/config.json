@@ -1,6 +1,7 @@
 {
   "project": "pennafex-harness",
   "tools": [
+    "agents",
     "style"
   ]
 }
