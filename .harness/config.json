@@ -1,4 +1,6 @@
 {
   "project": "pennafex-harness",
-  "tools": []
+  "tools": [
+    "style"
+  ]
 }
