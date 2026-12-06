@@ -4,12 +4,12 @@
 After an interruption, repeat the same command with the same inputs. Updates
 accept either the old or intended file contents and replace the lock last.
 """
+
 import argparse
 import hashlib
 import io
 import json
 import os
-from pathlib import Path
 import re
 import stat
 import sys
@@ -17,6 +17,7 @@ import unicodedata
 import zipfile
 from contextlib import contextmanager
 from dataclasses import dataclass
+from pathlib import Path
 
 HOME = ".harness"
 CONFIG = HOME + "/config.json"
@@ -50,13 +51,20 @@ class File:
 def safe_name(name):
     parts = name.split("/")
     for part in parts:
-        require(part and part not in (".", "..")
-                and all(c.isprintable() and c not in '\\:<>"|?*' for c in part)
-                and not part.endswith((".", " ")), f"unsafe path: {name!r}")
+        require(
+            part
+            and part not in (".", "..")
+            and all(c.isprintable() and c not in '\\:<>"|?*' for c in part)
+            and not part.endswith((".", " ")),
+            f"unsafe path: {name!r}",
+        )
         stem = part.split(".")[0].upper()
-        require(stem not in ("AUX", "CON", "PRN", "NUL")
-                and not re.fullmatch(r"(?:COM|LPT)[1-9]", stem)
-                and part.lower() != ".git", f"reserved path: {name!r}")
+        require(
+            stem not in ("AUX", "CON", "PRN", "NUL")
+            and not re.fullmatch(r"(?:COM|LPT)[1-9]", stem)
+            and part.lower() != ".git",
+            f"reserved path: {name!r}",
+        )
     return parts
 
 
@@ -74,15 +82,20 @@ def consistent_paths(names):
         parts = safe_name(name)
         for i in range(1, len(parts) + 1):
             prefix = "/".join(parts[:i])
-            require(seen.setdefault(unicodedata.normalize("NFC", prefix).casefold(), prefix) == prefix, f"case collision: {name}")
+            require(
+                seen.setdefault(unicodedata.normalize("NFC", prefix).casefold(), prefix) == prefix,
+                f"case collision: {name}",
+            )
             require(i == len(parts) or prefix not in names, f"file/directory collision: {prefix}")
 
 
 def checked_path(name):
     path = Path(name)
     for ancestor in reversed(path.parents):
-        require(not ancestor.is_symlink() and (not ancestor.exists() or ancestor.is_dir()),
-                f"unsafe parent directory: {ancestor}")
+        require(
+            not ancestor.is_symlink() and (not ancestor.exists() or ancestor.is_dir()),
+            f"unsafe parent directory: {ancestor}",
+        )
     require(not path.is_symlink(), f"refusing symbolic link: {path}")
     return path
 
@@ -113,8 +126,10 @@ def json_file(obj):
 
 
 def group_names(value):
-    require(isinstance(value, list) and all(isinstance(s, str) and NAME.fullmatch(s) for s in value),
-            "tools must be a list of group names")
+    require(
+        isinstance(value, list) and all(isinstance(s, str) and NAME.fullmatch(s) for s in value),
+        "tools must be a list of group names",
+    )
     require(len(value) == len(set(value)), "duplicate tool group")
     return sorted(value)
 
@@ -129,12 +144,18 @@ def identity(obj):
     require(obj.get("format") == 1, "unsupported harness format")
     project = project_id(obj)
     org = obj.get("organization")
-    require(isinstance(org, dict) and isinstance(org.get("sha256"), str)
-            and DIGEST.fullmatch(org["sha256"]), "invalid organization digest")
+    require(
+        isinstance(org, dict) and isinstance(org.get("sha256"), str) and DIGEST.fullmatch(org["sha256"]),
+        "invalid organization digest",
+    )
     for item in (obj, org):
         require(isinstance(item.get("version"), str) and item["version"].strip(), "missing version")
-    return {"format": 1, "project": project, "version": obj["version"],
-            "organization": {"version": org["version"], "sha256": org["sha256"]}}
+    return {
+        "format": 1,
+        "project": project,
+        "version": obj["version"],
+        "organization": {"version": org["version"], "sha256": org["sha256"]},
+    }
 
 
 def bundle(archive, digest, project, groups):
@@ -150,8 +171,7 @@ def bundle(archive, digest, project, groups):
             members.add(name)
             mode = info.external_attr >> 16
             kind = stat.S_IFMT(mode)
-            require(kind in (0, stat.S_IFDIR if directory else stat.S_IFREG),
-                    f"unsupported archive entry type: {name}")
+            require(kind in (0, stat.S_IFDIR if directory else stat.S_IFREG), f"unsupported archive entry type: {name}")
             if directory:
                 require(parts[0] == "tools", f"unexpected directory: {name}")
                 continue
@@ -160,8 +180,10 @@ def bundle(archive, digest, project, groups):
             if name in CORE:
                 destination = CORE[name]
             else:
-                require(len(parts) >= 3 and parts[0] == "tools" and NAME.fullmatch(parts[1]),
-                        f"unexpected archive entry: {name}")
+                require(
+                    len(parts) >= 3 and parts[0] == "tools" and NAME.fullmatch(parts[1]),
+                    f"unexpected archive entry: {name}",
+                )
                 available.add(parts[1])
                 destination = tool_path("/".join(parts[2:]))
                 if parts[1] not in groups:
@@ -192,9 +214,13 @@ def read_lock():
     for name, metadata in files.items():
         if name not in CORE.values():
             tool_path(name)
-        require(isinstance(metadata, dict) and isinstance(metadata.get("sha256"), str)
-                and DIGEST.fullmatch(metadata["sha256"]) and type(metadata.get("executable")) is bool,
-                f"invalid locked file metadata: {name}")
+        require(
+            isinstance(metadata, dict)
+            and isinstance(metadata.get("sha256"), str)
+            and DIGEST.fullmatch(metadata["sha256"])
+            and type(metadata.get("executable")) is bool,
+            f"invalid locked file metadata: {name}",
+        )
     return obj
 
 
@@ -255,16 +281,17 @@ def update(args, project, groups, local, old):
         desired = files.get(name)
         if actual != desired:
             if name in previous:
-                require(actual is not None and actual.metadata() == previous[name],
-                        f"managed file changed: {name}")
+                require(actual is not None and actual.metadata() == previous[name], f"managed file changed: {name}")
             else:
                 require(actual is None, f"destination belongs to repository: {name}")
         changes[name] = desired
     rendered = compose(files[CORE["organization.md"]], files[CORE["project.md"]], local)
     current = existing(ROOT)
     if old:
-        require(current == rendered or (current and sha(current.data) == old["agents_sha256"]),
-                f"managed file changed: {ROOT}")
+        require(
+            current == rendered or (current and sha(current.data) == old["agents_sha256"]),
+            f"managed file changed: {ROOT}",
+        )
     else:
         require(current in (None, local, rendered), f"move existing {ROOT} into {LOCAL} before adoption")
     lock["agents_sha256"] = sha(rendered.data)
@@ -282,11 +309,14 @@ def inspect(command, groups, local, lock):
     rendered = compose(required(CORE["organization.md"]), required(CORE["project.md"]), local)
     current = existing(ROOT)
     if command == "check":
-        require(current == rendered and sha(rendered.data) == lock["agents_sha256"],
-                f"{ROOT} or its lock is stale: run render after editing {LOCAL}")
+        require(
+            current == rendered and sha(rendered.data) == lock["agents_sha256"],
+            f"{ROOT} or its lock is stale: run render after editing {LOCAL}",
+        )
     else:
-        require(current in (None, rendered) or sha(current.data) == lock["agents_sha256"],
-                f"managed file changed: {ROOT}")
+        require(
+            current in (None, rendered) or sha(current.data) == lock["agents_sha256"], f"managed file changed: {ROOT}"
+        )
         lock["agents_sha256"] = sha(rendered.data)
         apply({ROOT: rendered, LOCK: json_file(lock)})
 
@@ -298,6 +328,7 @@ def workspace_lock():
     require(directory.is_dir(), f"missing directory: {HOME}")
     if os.name == "posix":
         import fcntl
+
         fd = os.open(directory, os.O_RDONLY)
         try:
             fcntl.flock(fd, fcntl.LOCK_EX)
@@ -306,11 +337,12 @@ def workspace_lock():
             os.close(fd)
     else:
         import msvcrt
+
         # Lock an unused byte beyond the tracked configuration's end. Ordinary
         # reads still work. Windows releases the lock even on abrupt exit.
         fd = os.open(checked_path(CONFIG), os.O_RDONLY)
         try:
-            offset = 2 ** 31 - 1
+            offset = 2**31 - 1
             require(os.fstat(fd).st_size <= offset, "harness configuration is too large")
             os.lseek(fd, offset, os.SEEK_SET)
             msvcrt.locking(fd, msvcrt.LK_LOCK, 1)

@@ -11,6 +11,7 @@ Keep explanations concise, precise and actionable. Identify assumptions and unce
 ### Tools and verification
 
 - Use the repository's mise tasks, pinned tools and enabled backends on Linux, macOS and WSL. Pin new tools in the relevant mise configuration and commit exact versions and lockfiles. Verify downloaded artifacts.
+- When the interactive shell is not Bash, such as zsh, run multi-line or Bash-specific commands through a quoted heredoc: `bash <<'EOF'` … `EOF`. Bash is normally available even when it is not the default shell. macOS ships Bash 3.2, so avoid newer built-ins such as `mapfile` in portable scripts.
 - Use mise to manage runtimes, tools and dependencies where possible. Use direct downloads and other installers only with explicit permission or applicable repository instructions. If mise cannot supply a dependency, explain the gap before switching installers. Global or system-wide installation requires explicit authorization.
 - Run the configured formatters, linters, schema checks and tests. Respect EditorConfig and existing conventions. Use mise to supply missing tools when available and make manual formatting corrections only as a fallback. Run the repository's check task before committing.
 - Follow Conventional Commits and omit co-author trailers. Preserve unrelated work. Keep scratch files, clones and worktrees in a private temporary directory and clean them up when finished. Keep credentials, state, plans and private records out of shared locations.
