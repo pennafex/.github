@@ -2,13 +2,22 @@ min_version = "2026.11.1"
 
 [tools]
 python = "3.14.5"
+editorconfig-checker = "4.0.2"
 
 [settings]
 lockfile_platforms = ["linux-arm64", "linux-x64", "macos-arm64", "macos-x64"]
 
+[tasks."lint:editorconfig"]
+description = "Check tracked files against .editorconfig"
+run = "git ls-files -z | xargs -0 editorconfig-checker"
+
+[tasks.lint]
+description = "Check formatting and lint rules for tracked files"
+depends = ["lint:*"]
+
 [tasks.check]
 description = "Verify the committed agent harness"
-depends = ["harness:check"]
+depends = ["lint", "harness:check"]
 
 [tasks."harness:update"]
 description = "Update the vendored project harness from a verified release archive"
