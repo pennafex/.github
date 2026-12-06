@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+#MISE description="Validate a commit message file as a Conventional Commit without co-author trailers"
+#MISE dir="{{config_root}}"
+#USAGE arg "<file>" help="Commit message file, as passed to a commit-msg hook"
+set -euo pipefail
+exec python3 -B tools/agent_checks.py commit-message "${usage_file:?}"

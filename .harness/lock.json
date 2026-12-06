@@ -1,7 +1,23 @@
 {
-  "agents_sha256": "1b72f557ffe3ba4bc144a6f31248e4fbe271b9e7dbdacc291f2b9bd47911ca12",
-  "archive_sha256": "543b563a08369db701e2158f37c921a0998ad9b4f58c3b3cb1f78c530b4da777",
+  "agents_sha256": "67dcecb1b431e6b1945bdbd60a6730cea00b9e0d01dbd314d8a098e851a6166d",
+  "archive_sha256": "21ae5774dfba705cf8e79e084b016d2f00e37ebc1c29f0ca8648fb1b1e0cf92f",
   "files": {
+    ".agents/skills/agent-instructions/SKILL.md": {
+      "executable": false,
+      "sha256": "632b0093a0208fe369749532f143b612e878f982ed6e68e50c77f001588552fa"
+    },
+    ".agents/skills/pull-request/SKILL.md": {
+      "executable": false,
+      "sha256": "4b00b9547814b956ddfa5da3a2526478d1b2317b07f67b80d153d25b8cb21752"
+    },
+    ".claude/agents/source_check.md": {
+      "executable": false,
+      "sha256": "65806fce0a8f005f814f5a95cd5883e1c3e88c90d49e89bc4b5754cbda03d83c"
+    },
+    ".codex/agents/source_check.toml": {
+      "executable": false,
+      "sha256": "26b51a0ba0a332a2b6ae7a3b58351d2e20961803b2c46bc37a6ebb26349911f5"
+    },
     ".editorconfig": {
       "executable": false,
       "sha256": "0162ef6485c4afdec8eb13868a1e6b9ab30908486f324e44fdc9c7978d19994a"
@@ -16,21 +32,46 @@
     },
     ".harness/organization.md": {
       "executable": false,
-      "sha256": "05fc839bb6174f6b88b6b10bc265560cf981974095aac90b9538ab3e21a3bc01"
+      "sha256": "e7957d889a76d59b0a84afa8c99f96f839f370a714a4cd42e2d1401787f1705e"
     },
     ".harness/project.md": {
       "executable": false,
-      "sha256": "f10dbf30c187c8e1b836497472848dda6ae8cb7e92d3c33d30c7b308dae748de"
+      "sha256": "6bfdea1e7633230abac1adca4518654752952a497ba22e1e5241c2f56c2c0b02"
+    },
+    ".mise/tasks/agents/check": {
+      "executable": true,
+      "sha256": "b2e976e702beb8e979a62c2937778b77393832ff1c1930b0f559091e22fafbf0"
+    },
+    ".mise/tasks/agents/commit-message": {
+      "executable": true,
+      "sha256": "59b5132bad55d2eed584528e2a5ebfeb418cacbcf1f59ebb7b0b7290edcf9726"
+    },
+    ".mise/tasks/harness/check": {
+      "executable": true,
+      "sha256": "1859fb0fcac068b884dbafef99852f1587f5c29a70afed26559fdc56ff8ee285"
+    },
+    ".mise/tasks/harness/render": {
+      "executable": true,
+      "sha256": "5d37ec633d750669a9156922dd548b1ec6c80d8f94c5e359140d85bf9ce46174"
+    },
+    ".mise/tasks/harness/update": {
+      "executable": true,
+      "sha256": "0acae0945959555e171633dc4762248174e9499195b999d1122d362f1e225594"
+    },
+    "tools/agent_checks.py": {
+      "executable": true,
+      "sha256": "113ee8c0a702231d7575144a6730c6da11f79bfe0e1af1224bf8ccaf069887df"
     }
   },
   "format": 1,
   "organization": {
-    "sha256": "974dac458d006989c269500374cbd674c32fa822ce6f13a852a4b197700814d1",
-    "version": "1.2.0"
+    "sha256": "551a6b5db89a47cfe8f83151d1da29d9aa659b1084d1f594472404d2b646bae0",
+    "version": "1.3.0"
   },
   "project": "pennafex-harness",
   "tools": [
+    "agents",
     "style"
   ],
-  "version": "1.2.0"
+  "version": "1.3.0"
 }

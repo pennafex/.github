@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+#MISE description="Install a reviewed project harness release by SHA-256"
+#MISE dir="{{config_root}}"
+#USAGE arg "<archive>" help="Project harness release archive"
+#USAGE arg "<sha256>" help="Expected SHA-256 digest of the archive"
+set -euo pipefail
+exec python3 -B .harness/harness.py update "${usage_archive:?}" "${usage_sha256:?}"

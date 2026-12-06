@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+#MISE description="Check agent instructions, skills, subagents and settings for Codex and Claude Code"
+#MISE dir="{{config_root}}"
+set -euo pipefail
+exec python3 -B tools/agent_checks.py check
