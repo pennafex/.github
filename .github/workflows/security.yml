@@ -1,0 +1,31 @@
+name: Security
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: security-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  security:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    env:
+      MISE_ENV: security
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        with:
+          version: 2026.12.0
+          install_args: --locked actionlint aqua:betterleaks/betterleaks aqua:koalaman/shellcheck aqua:zizmorcore/zizmor
+      - name: Lint workflows and scan Git history for secrets
+        run: mise run security:check
