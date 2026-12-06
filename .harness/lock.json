@@ -1,10 +1,14 @@
 {
-  "agents_sha256": "f6c78d45097255a60c4bd4997ccfe04ab2fdedde5debf3b39af0e0c5115b7547",
-  "archive_sha256": "91d31e29ff836b1d45ab04e957ecf0262dc9afa99270818507e15e7e80d14455",
+  "agents_sha256": "1b72f557ffe3ba4bc144a6f31248e4fbe271b9e7dbdacc291f2b9bd47911ca12",
+  "archive_sha256": "543b563a08369db701e2158f37c921a0998ad9b4f58c3b3cb1f78c530b4da777",
   "files": {
     ".editorconfig": {
       "executable": false,
       "sha256": "0162ef6485c4afdec8eb13868a1e6b9ab30908486f324e44fdc9c7978d19994a"
+    },
+    ".github/workflows/pr-title.yml": {
+      "executable": false,
+      "sha256": "f91a975c0138646811fa27417dfadf4ebc67bcb67db09eeb8ff196035e12437c"
     },
     ".harness/harness.py": {
       "executable": false,
@@ -12,7 +16,7 @@
     },
     ".harness/organization.md": {
       "executable": false,
-      "sha256": "76f24a6b5efcdf7199a454d731eb5d1df8831690223773bfcd709152f2e6d68d"
+      "sha256": "05fc839bb6174f6b88b6b10bc265560cf981974095aac90b9538ab3e21a3bc01"
     },
     ".harness/project.md": {
       "executable": false,
@@ -21,12 +25,12 @@
   },
   "format": 1,
   "organization": {
-    "sha256": "598667fca7f4105bf2776a7f7f7f405bd712d7d3174cd54a05b0e59245608ef7",
-    "version": "1.1.0"
+    "sha256": "974dac458d006989c269500374cbd674c32fa822ce6f13a852a4b197700814d1",
+    "version": "1.2.0"
   },
   "project": "pennafex-harness",
   "tools": [
     "style"
   ],
-  "version": "1.1.0"
+  "version": "1.2.0"
 }

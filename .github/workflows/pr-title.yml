@@ -1,0 +1,24 @@
+# Shared by every Pennafex and NarcSlayer repository through the harness style group.
+# GitHub uses the pull request title as the merge or squash subject on the default branch.
+name: Pull request title
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+jobs:
+  pr-title:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Require a Conventional Commits title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          pattern='^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\([a-zA-Z0-9_./-]+\))?!?: [^[:space:]].*$'
+          if ! printf '%s\n' "$TITLE" | grep -Eq "$pattern"; then
+            echo "::error::Use a Conventional Commits title, such as 'fix(ci): restore the pinned workload set'."
+            exit 1
+          fi
