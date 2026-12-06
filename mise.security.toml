@@ -1,0 +1,13 @@
+[tools]
+actionlint = "1.7.12"
+"aqua:betterleaks/betterleaks" = "1.10.1"
+"aqua:koalaman/shellcheck" = "0.11.0"
+"aqua:zizmorcore/zizmor" = "1.32.0"
+
+[tasks."security:check"]
+description = "Lint workflows and scan Git history for secrets without printing them"
+run = [
+  "actionlint",
+  "zizmor --offline .github/workflows",
+  "betterleaks git . --redact=100 --no-banner --no-color --log-level=error",
+]
